@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d14">
+  <title>STREET RIVALS — Street Racing</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Street Rivals">STREET<span>RIVALS</span></a>
+  <div class="wallet"><span>КРЕДИТЫ</span><b id="money">25 000 ₽</b><span>РЕПУТАЦИЯ</span><b id="rep">0</b></div>
+</header>
+<main>
+  <nav class="navigation" aria-label="Разделы игры">
+    <button class="nav-btn active" data-screen="race">ГОНКИ</button>
+    <button class="nav-btn" data-screen="garage">ГАРАЖ</button>
+    <button class="nav-btn" data-screen="market">АВТОРЫНОК</button>
+    <button class="nav-btn" data-screen="dyno">ДИНОСТЕНД</button>
+  </nav>
+
+  <section id="screen-race" class="screen active">
+    <div class="section-heading"><div><p class="eyebrow">УЛИЧНЫЕ ЗАЕЗДЫ</p><h1>Ночная трасса</h1><p class="subheading">Соревнование на прямой. Дистанция — 402 метра.</p></div><div class="event-pill">DRAG · 1/4 MILE</div></div>
+    <div class="race-shell">
+      <canvas id="race-canvas" width="1280" height="540" aria-label="Гоночная трасса"></canvas>
+      <div class="race-overlay"><div><span>ТВОЯ МАШИНА</span><b id="player-car-name">Street Coupe</b></div><div class="race-status" id="race-status">ГОТОВ К ЗАЕЗДУ</div><div class="opponent"><span>СОПЕРНИК</span><b>Night Runner</b></div></div>
+      <div class="telemetry">
+        <div><small>СКОРОСТЬ</small><strong><span id="speed">0</span><i>км/ч</i></strong></div>
+        <div><small>ПЕРЕДАЧА</small><strong id="gear">N</strong></div>
+        <div><small>ОБОРОТЫ</small><strong><span id="rpm">900</span><i>об/мин</i></strong><div class="rpm-track"><i id="rpm-bar"></i></div></div>
+        <div><small>ДИСТАНЦИЯ</small><strong><span id="distance">0</span><i>м</i></strong></div>
+        <div><small>NOS</small><strong id="nos-value">100%</strong><div class="rpm-track nos-track"><i id="nos-bar"></i></div></div>
+      </div>
+      <div class="race-controls">
+        <button id="race-start" class="btn btn-primary">НАЧАТЬ ЗАЕЗД</button>
+        <button id="shift-up" class="btn">ПЕРЕДАЧА ↑ <kbd>SPACE</kbd></button>
+        <button id="nos-btn" class="btn btn-nos">АКТИВИРОВАТЬ NOS <kbd>SHIFT</kbd></button>
+        <button id="race-reset" class="btn btn-quiet">СБРОС</button>
+      </div>
+      <div class="mobile-controls"><button id="gas-btn" class="btn btn-primary">УДЕРЖИВАТЬ ГАЗ</button><button id="brake-btn" class="btn">ТОРМОЗ</button></div>
+      <p class="race-message" id="race-message">W / ↑ — газ · S / ↓ — тормоз · Space — переключение · Shift — NOS</p>
+    </div>
+    <div class="below-grid">
+      <article class="panel"><p class="eyebrow">ТЕКУЩИЙ АВТОМОБИЛЬ</p><h2 id="race-car-title">Street Coupe</h2><div class="spec-row"><span>Мощность</span><b id="power-stat">280 л.с.</b></div><div class="spec-row"><span>Масса</span><b id="weight-stat">1 420 кг</b></div><div class="spec-row"><span>Привод</span><b>RWD</b></div></article>
+      <article class="panel"><p class="eyebrow">СЛЕДУЮЩАЯ ЦЕЛЬ</p><h2>Подними репутацию</h2><p class="muted">Побеждай соперников, зарабатывай кредиты и собирай машины. Улучшения влияют на характеристики автомобиля.</p><div class="progress"><i id="rep-progress"></i></div><small class="muted" id="rep-next">До следующего уровня: 3 победы</small></article>
+    </div>
+  </section>
+
+  <section id="screen-garage" class="screen">
+    <div class="section-heading"><div><p class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</p><h1>Гараж</h1><p class="subheading">Выбирай автомобиль и устанавливай детали.</p></div></div>
+    <div class="garage-layout"><div class="car-preview panel"><canvas id="garage-canvas" width="900" height="390"></canvas><div class="car-preview-caption"><div><h2 id="garage-car-name">Street Coupe</h2><p class="muted" id="garage-car-desc">Лёгкое заднеприводное купе</p></div><span class="power-chip" id="garage-power">280 HP</span></div></div>
+    <div class="panel garage-stats"><p class="eyebrow">ХАРАКТЕРИСТИКИ</p><div class="statline"><span>Мощность</span><b id="garage-hp">280 л.с.</b></div><div class="statline"><span>Крутящий момент</span><b id="garage-torque">380 Н·м</b></div><div class="statline"><span>Масса</span><b id="garage-weight">1 420 кг</b></div><div class="statline"><span>Уровень сцепления</span><b id="garage-grip">Средний</b></div><button class="btn btn-primary full" data-go="dyno">НА ДИНОСТЕНД</button></div></div>
+    <div class="panel"><p class="eyebrow">УЛУЧШЕНИЯ</p><div id="upgrade-list" class="upgrade-list"></div></div>
+  </section>
+
+  <section id="screen-market" class="screen">
+    <div class="section-heading"><div><p class="eyebrow">ПОКУПКА И ПРОДАЖА</p><h1>Авторынок</h1><p class="subheading">Выбирай следующую машину для своей коллекции.</p></div></div>
+    <div id="market-list" class="market-grid"></div>
+  </section>
+
+  <section id="screen-dyno" class="screen">
+    <div class="section-heading"><div><p class="eyebrow">НАСТРОЙКА ДВИГАТЕЛЯ</p><h1>Диностенд</h1><p class="subheading">Проверь мощность и крутящий момент двигателя.</p></div></div>
+    <div class="panel dyno-panel"><div class="dyno-top"><div><span class="eyebrow">МОЩНОСТЬ</span><h2 id="dyno-hp">280 л.с.</h2></div><div><span class="eyebrow">КРУТЯЩИЙ МОМЕНТ</span><h2 id="dyno-torque">380 Н·м</h2></div><button id="dyno-run" class="btn btn-primary">ЗАПУСТИТЬ ЗАМЕР</button></div><canvas id="dyno-canvas" width="1100" height="420"></canvas><p class="muted">График — игровая модель характеристик двигателя, а не реальные измерения.</p></div>
+    <div class="panel"><p class="eyebrow">НАСТРОЙКА КПП</p><div class="tune-row"><label for="final-drive">Главная пара</label><input id="final-drive" type="range" min="2.5" max="5.0" step=".05" value="3.55"><b id="final-drive-value">3.55</b></div><p class="muted">Короткая главная пара улучшает разгон, длинная — максимальную скорость.</p></div>
+  </section>
+</main>
+<footer>STREET RIVALS · Независимый фан-проект. Не является официальной игрой Street Pulls.</footer>
+<script src="js/game.js"></script>
+</body>
+</html>
